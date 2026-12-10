@@ -8,13 +8,8 @@ public:
         }
 
         for(auto &v : operations){
-            int idx = mp[v[0]];
-
-            nums[idx] = v[1];
-
-            mp[v[1]] = idx;
-
-            mp.erase(v[0]);
+            nums[mp[v[0]]] = v[1];
+            mp[v[1]] = mp[v[0]];
         }
 
         return nums;
