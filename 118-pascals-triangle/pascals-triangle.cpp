@@ -1,6 +1,6 @@
 class Solution {
     void solve(int i,int n,auto &ans){
-        if(i > n) return;
+       
 
         if(i == 1){
             ans.push_back({1});
@@ -8,11 +8,13 @@ class Solution {
             return;
         }
 
-        if(i == 2){
+        if(i<n && i == 2){
             ans.push_back({1,1});
             solve(i+1,n,ans);
             return;
         }
+
+        if(i > n) return;
 
         vector<int> temp(i,1);
 
