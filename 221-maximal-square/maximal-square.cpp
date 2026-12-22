@@ -1,39 +1,35 @@
 class Solution {
-    int solve(int i,int j,auto &matrix,auto &dp){
-        if(i >= matrix.size() || j >= matrix[0].size()){
-            return 0;
-        }
-
-        if(matrix[i][j] == '0'){
-            return 0;
-        }
-
-        if(dp[i][j] != -1 ){
-            return dp[i][j];
-        }
-
-        int right = solve(i,j+1,matrix,dp);
-        int down = solve(i+1,j,matrix,dp);
-        int dia = solve(i+1,j+1,matrix,dp);
-
-        int t = 1 + min({right,down,dia});
-
-        return dp[i][j] = t;
-    }
 public:
     int maximalSquare(vector<vector<char>>& matrix) {
+        int m = matrix.size();
+        int n = matrix[0].size();
+
         int maxi = 0;
 
-        int n = matrix.size();
-        int m = matrix[0].size();
+        vector<vector<int>> dp(m,vector<int>(n));
 
-        vector<vector<int>> dp(n,vector<int>(m,-1));
-
-        for(int i=0; i<matrix.size(); i++){
-            for(int j=0; j<matrix[0].size(); j++){
-                if(matrix[i][j] == '1'){
-                    maxi = max(maxi,solve(i,j,matrix,dp));
+        for(int i=0; i <m; i++){
+            for(int j=0; j<n; j++){
+                if(i == 0 || j == 0){
+                    if(matrix[i][j] == '1'){
+                        dp[i][j] = 1;
+                        maxi = max(maxi,1);
+                    }
+                    continue;
                 }
+
+                if(matrix[i][j] == '1'){
+                    int up = dp[i-1][j] ;
+                    int left = dp[i][j-1] ;
+                    int dia = dp[i-1][j-1] ;
+
+                    int t = 1 + min({up,left,dia});
+
+                    maxi = max(t,maxi);
+
+                    dp[i][j] = t;
+                }
+             
             }
         }
 
