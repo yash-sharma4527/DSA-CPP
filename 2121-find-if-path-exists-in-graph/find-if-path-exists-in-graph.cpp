@@ -1,35 +1,65 @@
-class Solution {
-    bool dfs(int node,int &dis,auto& graph,auto &vis){
-        if(node == dis){
-            return true;
-        }
+class DSU{
+    private:
+   
+    vector<int> rank,parent;
 
-        vis[node] = 1;
+    public:
 
-        for(int x : graph[node]){
-            if(!vis[x] && dfs(x,dis,graph,vis)){
-               return true;
-            }
-        }
+    DSU(int n){
+        parent.resize(n);
+        rank.resize(n,0);
 
-        return false;
+        for(int i=0; i<n; i++){
+            parent[i] = i;
+        }     
     }
+
+    int find(int x){
+        if(parent[x] == x){
+            return x;
+        }
+
+        return parent[x] = find(parent[x]);
+    }
+
+    void unionByRank(int x,int y){
+        int parX = find(x);
+        int parY = find(y);
+
+        if(parX == parY){
+            return;
+        }
+
+        if(rank[parX] == rank[parY]){
+            parent[parY] = parX;
+            rank[parX]++;
+        }
+
+        else if(rank[parX] > rank[parY]){
+            parent[parY] = parX;
+        }
+
+        else{
+            parent[parX] = parY; 
+        }
+    }
+};
+
+
+class Solution {
 public:
-    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        vector<vector<int>> graph(n);
+    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) { 
+
+        DSU dsu(n);
 
         for(auto &edge : edges){
             int u = edge[0];
             int v = edge[1];
 
-            graph[u].push_back(v);
-            graph[v].push_back(u); 
+            dsu.unionByRank(u,v);
         }
 
-        vector<int> visited(n);
+        return dsu.find(source) == dsu.find(destination);
 
-        bool ans = dfs(source,destination,graph,visited);
-
-        return ans; 
     }
 };
