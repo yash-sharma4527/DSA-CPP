@@ -1,20 +1,20 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string,int> mp;
+
+        for(auto & s : arr){
+            mp[s]++;
+        }
+
         int cnt = 0;
 
-        for(int i=0; i<arr.size(); i++){
-            string s = arr[i];
-            bool flag = true;
+        for(auto &s : arr){
+            if(mp[s] == 1){
+                cnt++;
 
-            for(int j=0; j<arr.size(); j++){
-                if(i != j && arr[j] == s){
-                    flag = false;
-                    break;
-                }
+                if(cnt == k) return s;
             }
-
-            if(flag && ++cnt == k) return s;
         }
 
         return "";
