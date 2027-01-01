@@ -49,9 +49,11 @@ public:
     bool isValidSudoku(vector<vector<char>>& board) {
         
         for(int i=0; i<9; i++){
-            for(int j=0; j<9; j++){
-                if(!rcCheck(i,j,board)) return false;
+            if(!rcCheck(i,i,board)) return false;
+        }
 
+        for(int i=0; i<9; i+=3){
+            for(int j=0; j<9; j+=3){
                 if(!subBox(i,j,board)) return false;
             }
         }
